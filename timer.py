@@ -1,4 +1,4 @@
-from PyQt5.QtWidgets import QMainWindow, QWidget, QApplication, QHBoxLayout, QVBoxLayout, QLabel, QPushButton
+from PyQt5.QtWidgets import QMainWindow, QWidget, QApplication, QHBoxLayout, QVBoxLayout, QLabel, QPushButton, QTabWidget
 from PyQt5.QtCore import Qt, QTimer
 import sys
 
@@ -31,7 +31,27 @@ class Window(QMainWindow):
             color: #eff1f5;
         """)
 
+        # ---- MAIN LAYOUT SETUP ----
+        # ---------------------------
+
         main_layout = QVBoxLayout(cen_widget)
+        self.tabs = QTabWidget()
+        self.tabs.setStyleSheet("""
+            QTabWidget::pane {
+                border: 1px transparent;
+            }
+            QTabBar::tab {
+                background-color: #313244;
+            }
+        """)
+        main_layout.addWidget(self.tabs)
+
+        # ---- STOPWATCH ----
+        # -------------------
+
+        stopwatch_tab = QWidget()
+        stopwatch_layout = QVBoxLayout(stopwatch_tab)
+
         self.text = QLabel("00:00:00")
         self.text.setAlignment(Qt.AlignCenter)
         self.text.setFixedWidth(250)
@@ -45,7 +65,8 @@ class Window(QMainWindow):
             border: 2px solid #313244;
             border-radius: 20px;
         """)
-        main_layout.addWidget(self.text, alignment=Qt.AlignHCenter)
+        
+        self.tabs.addTab(stopwatch_tab, "Stopwatch")
 
         buttons = QWidget()
         buttons_layout = QHBoxLayout(buttons)
@@ -89,12 +110,19 @@ class Window(QMainWindow):
 
         buttons_layout.addWidget(self.tog_button, alignment=Qt.AlignHCenter)
         buttons_layout.addWidget(self.reset_button, alignment=Qt.AlignHCenter)
-        main_layout.addWidget(buttons, alignment=Qt.AlignHCenter)
+        stopwatch_layout.addWidget(self.text, alignment=Qt.AlignHCenter)
+        stopwatch_layout.addWidget(buttons, alignment=Qt.AlignHCenter)
 
         self.timer = QTimer(self)
         self.timer.setInterval(1000)
         self.timer.timeout.connect(self.get_time)
-        
+
+        # ---- TIMER ----
+        # ---------------
+
+        timer_tab = QWidget()
+        timer_layout = QVBoxLayout(timer_tab)
+        self.tabs.addTab(timer_tab, "Timer")
 
     def get_time(self):
         self.seconds += 1
