@@ -1,8 +1,6 @@
-from PyQt5 import QtWidgets
 from PyQt5.QtWidgets import QMainWindow, QWidget, QApplication, QHBoxLayout, QVBoxLayout, QLabel, QPushButton
 from PyQt5.QtCore import Qt, QTimer
 import sys
-import time
 
 def format_hms(total_seconds: int) -> str:
         hours, rem = divmod(total_seconds, 3600)
